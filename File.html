@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="header">
+      <logo>
+        <img
+          src="/logo/Task_Manager_logo.jpg"
+          alt="Logo"
+          width="50"
+          height="50"
+        />
+      </logo>
+      <h3 style="color: #ffffff">Personal Task Manager</h3>
+      <div class="header1">
+        <a href="File.html" target="_self">Home</a>
+        <a href="AddTask.html" target="_self">Add Task</a>
+        <a href="ViewTasks.html" target="_self">View Tasks</a>
+        <a href="CreateAccount.html" target="_blank">
+          Create Account
+        </a>
+      </div>
+    </div>
+
+    <div class="search-bar">
+    <h3>Login</h3>
+    
+      <form action="login.php" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required /><br /><br />
+
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+        /><br /><br />
+
+        <input type="submit" value="Login" />
+      </form>
+    </div>
+
+    <div></div>
+  </body>
+</html>
