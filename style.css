@@ -8,7 +8,21 @@
     text-decoration: none;
     
   }
+
+   
+body {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+    
+
+  
 .search-bar {
+    color: #ffffff;
     background-color: #6495ed;
     display: flex;
     flex-direction: column;
@@ -34,6 +48,42 @@ background-color:#4dd2ff;
 
   }
 
+.header1 button {
+    background-color:#3333ff;
+     font: size 20px;
+    font-weight: bold;
+    padding: 5px 15px;
+    border-radius: 15px;
+    color: #ffffff;
+
+  }
+  .header1 button:hover{
+    background-color:#4dd2ff;
+  }
+
+.row {
+  display: flex;      
+  justify-content: center;   
+  gap: 30px;          
+  margin-bottom: 20px; 
+}
+
+.field {
+  display: flex;
+  flex-direction: column;    
+  text-align: left;
+  gap: 5px;
+}
+.button-create-account {
+  background-color: #00bfff;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
 
 
-
+}
+button-create-account:hover {
+  background-color: #4dffff;
+}

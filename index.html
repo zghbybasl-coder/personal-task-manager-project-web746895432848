@@ -6,6 +6,12 @@
   <head>
     <title>Login Page</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
@@ -23,15 +29,18 @@
         <a href="File.html" target="_self">Home</a>
         <a href="AddTask.html" target="_self">Add Task</a>
         <a href="ViewTasks.html" target="_self">View Tasks</a>
-        <a href="CreateAccount.html" target="_blank">
+        <button
+        
+          onclick="location.href = 'CreateAccount.html'"
+        >
           Create Account
-        </a>
+        </button>
       </div>
     </div>
 
     <div class="search-bar">
-    <h3>Login</h3>
-    
+      <h3>Login</h3>
+
       <form action="login.php" method="post">
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required /><br /><br />

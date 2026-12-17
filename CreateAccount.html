@@ -22,26 +22,42 @@
         <a href="File.html" target="_self">Home</a>
         <a href="AddTask.html" target="_self">Add Task</a>
         <a href="ViewTasks.html" target="_self">View Tasks</a>
-        <a href="File.html" target="_blank"> Login </a>
+        <a href="index.html" target="_blank"> Login </a>
       </div>
     </div>
 
     <div class="search-bar">
       <h3>Create Account</h3>
-
-      <form action="login.php" method="post">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required /><br /><br />
-
+    
+    <form action="register.php" method="post">
+      <div class="row">
+       <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required  />
+    
+      
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="row">
         <label for="password"> Password:</label>
         <input
           type="password"
           id="password"
           name="password"
           required
-        /><br /><br />
-
-        <input type="submit" value="Create Account" />
+    
+         />
+      
+         
+        <label for="confirm_password">Confirm Password:</label>
+        <input
+          type="password"
+          id="confirm_password"
+          name="confirm_password"
+          required
+        />
+      </div>
+        <input type="submit" value="Create Account" class="button-create-account" />
       </form>
     </div>
 
