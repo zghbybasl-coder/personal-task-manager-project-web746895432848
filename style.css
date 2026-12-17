@@ -68,12 +68,6 @@ background-color:#4dd2ff;
   margin-bottom: 20px; 
 }
 
-.field {
-  display: flex;
-  flex-direction: column;    
-  text-align: left;
-  gap: 5px;
-}
 .button-create-account {
   background-color: #00bfff;
   color: #ffffff;
