@@ -1,6 +1,6 @@
 <?php
 // 1. استدعاء ملف الاتصال بقاعدة البيانات
-require __DIR__ . '/../config/database.php';
+require 'db.php';
 
 // 2. التأكد إن الصفحة اتفتحت عن طريق زرار الفورم (POST)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ]);
 
        
-        header("Location: ../../frontend/index.html?registered=success");
+        header("Location: index.html?registered=success");
         exit();
 
     } catch (PDOException $e) {
