@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task</title>
+  <link rel="stylesheet" href="css/tasks.css">
+</head>
+<body>
+  <main class="wrap narrow">
+    <header class="top">
+      <h1 id="formTitle">Add task</h1>
+      <a class="btn" href="tasks.html">Back to tasks</a>
+    </header>
+
+    <p id="message" class="message" hidden></p>
+
+    <form id="taskForm" novalidate>
+      <input type="hidden" id="taskId">
+
+      <label for="title">Title</label>
+      <input type="text" id="title" maxlength="150" required>
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="4"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="status">Status</label>
+          <select id="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div>
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="due_date">Due date</label>
+          <input type="date" id="due_date">
+        </div>
+        <div>
+          <label for="category_id">Category</label>
+          <select id="category_id">
+            <option value="">No category</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn primary" id="saveBtn">Save task</button>
+    </form>
+  </main>
+  <script src="js/tasks.js"></script>
+</body>
+</html>
