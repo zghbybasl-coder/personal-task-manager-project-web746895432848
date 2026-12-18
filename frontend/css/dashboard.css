@@ -1,0 +1,27 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 30px;
+}
+h1 { text-align: center; color: #333; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.card h3 { color: #555; }
+.card p { color: #2563eb; font-size: 28px; font-weight: bold; }
+h2 { margin-top: 30px; color: #333; }
+ul { background: white; padding: 20px 40px; border-radius: 8px; }
+li { margin: 10px 0; }
+#message { color: red; margin-top: 20px; }
+@media (max-width: 600px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+}

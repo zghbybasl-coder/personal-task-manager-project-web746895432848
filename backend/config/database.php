@@ -10,7 +10,6 @@ try {
     $pdo = new PDO($dsn, $user, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
-    echo "تم الاتصال بقاعدة البيانات بنجاح!";
 } catch (PDOException $e) {
     die("فشل الاتصال: " . $e->getMessage());
 }
