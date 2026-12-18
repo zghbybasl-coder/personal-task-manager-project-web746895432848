@@ -3,7 +3,7 @@
 session_start();
 
 
-require __DIR__ . '/../config/database.php';
+require 'db.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['username'] = $user['username'];
 
          
-            header("Location: ../../frontend/tasks.html"); 
+            header("Location: TaskManager.html"); 
             exit();
         } else {
             die("اسم المستخدم أو كلمة المرور غير صحيحة!");
