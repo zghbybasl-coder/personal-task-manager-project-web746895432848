@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/categories.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="dashboard.html">Task<span>Manager</span></a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="add-task.html">Add Task</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="profile.html">Profile</a>
+      <a href="../backend/auth/logout.php" class="logout">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="page-head">
+      <div>
+        <h1>Categories</h1>
+        <p class="subtitle">Organize your tasks into groups like Work, Study or Health.</p>
+      </div>
+      <div class="stats" id="stats" hidden>
+        <span><strong id="statCategories">0</strong> categories</span>
+        <span><strong id="statTasks">0</strong> tasks</span>
+      </div>
+    </section>
+
+    <section class="card add-card">
+      <h2>Add new category</h2>
+      <form id="addForm" novalidate>
+        <div class="form-row">
+          <input type="text" id="categoryName" name="name" maxlength="50"
+                 placeholder="e.g. Work" autocomplete="off" aria-label="Category name">
+          <button type="submit" class="btn btn-primary" id="addBtn">+ Add</button>
+        </div>
+        <small class="field-error" id="addError" role="alert"></small>
+      </form>
+
+      <div class="suggestions" id="suggestions" hidden>
+        <span>Quick add:</span>
+        <div id="suggestionChips"></div>
+      </div>
+    </section>
+
+    <section class="list-head">
+      <h2>Your categories</h2>
+      <input type="search" id="searchInput" placeholder="Search categories..." aria-label="Search categories">
+    </section>
+
+    <div id="loading" class="state-box">Loading...</div>
+    <div id="emptyState" class="state-box" hidden>
+      <p>No categories yet. Add your first one above</p>
+    </div>
+    <div id="noResults" class="state-box" hidden>No category matches your search.</div>
+
+    <section id="categoryGrid" class="grid" aria-live="polite"></section>
+
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" novalidate>
+      <h3>Rename category</h3>
+      <input type="hidden" id="editId">
+      <input type="text" id="editName" maxlength="50" autocomplete="off" aria-label="New category name">
+      <small class="field-error" id="editError" role="alert"></small>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="editCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="deleteDialog">
+    <form id="deleteForm">
+      <h3>Delete category?</h3>
+      <p id="deleteMessage"></p>
+      <input type="hidden" id="deleteId">
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="deleteCancel">Cancel</button>
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/categories.js"></script>
+</body>
+</html>
