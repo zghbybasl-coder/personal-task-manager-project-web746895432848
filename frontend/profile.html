@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>My Profile</h1>
+      <a class="btn" href="tasks.html">Back to tasks</a>
+    </header>
+
+    <p id="message" class="message" hidden></p>
+
+    <section class="card">
+      <h2>Account details</h2>
+      <p class="hint" id="memberSince"></p>
+      <form id="profileForm" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" maxlength="50" autocomplete="username">
+        <small class="error" id="usernameError"></small>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email">
+        <small class="error" id="emailError"></small>
+
+        <button type="submit" class="btn primary">Save changes</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Change password</h2>
+      <form id="passwordForm" novalidate>
+        <label for="old_password">Old password</label>
+        <input type="password" id="old_password" autocomplete="current-password">
+        <small class="error" id="oldError"></small>
+
+        <label for="new_password">New password</label>
+        <input type="password" id="new_password" autocomplete="new-password">
+        <small class="error" id="newError"></small>
+
+        <label for="confirm_password">Confirm new password</label>
+        <input type="password" id="confirm_password" autocomplete="new-password">
+        <small class="error" id="confirmError"></small>
+
+        <button type="submit" class="btn primary">Change password</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/profile.js"></script>
+</body>
+</html>

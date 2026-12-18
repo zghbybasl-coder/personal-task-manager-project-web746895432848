@@ -86,3 +86,26 @@ CREATE TABLE tasks (
 \dt
 ```
 لو ظهرلك في الجدول أسماء **`users`** و **`tasks`**، يبقى إنت كده خلصت تجهيز قاعدة البيانات بنجاح 100%!
+---
+
+## Member 5 — User Profile (Adham)
+
+### What this part does
+The Profile part lets a logged-in user view their account data (username and email), update their username and email, and change their password after confirming the current one.
+
+### Files
+- `frontend/profile.html` — the profile page with the account form and the change-password form.
+- `frontend/css/profile.css` — styling for the profile page.
+- `frontend/js/profile.js` — loads the current user data into the page and sends the update and change-password requests.
+- `backend/profile/update.php` — returns the current user's data on GET and updates username/email on POST.
+- `backend/profile/change_password.php` — verifies the old password and stores the new one hashed.
+
+### How it works
+1. When the profile page opens, `profile.js` requests the current data from `backend/profile/update.php`, and the username and email fields are filled automatically.
+2. The user ID always comes from the PHP session created at login, never from a form field, so a user can only view and edit their own account.
+3. On update, the backend validates the username and email format, checks that the email is not already used by another account, and saves the change with a prepared statement.
+4. On password change, the backend checks the old password with `password_verify`, requires the new password to be at least 8 characters, and stores it with `password_hash`.
+5. Invalid input returns a clear error message: 401 when not logged in, 403 for a wrong old password, and 422 for invalid data.
+
+### Testing
+This part was tested end to end on a local PHP server with PostgreSQL: register, login, view profile, update username/email, invalid email rejection, wrong old password rejection, password change, login with the new password, and access without a session. All tests passed.
