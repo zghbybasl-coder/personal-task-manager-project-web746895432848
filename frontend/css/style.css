@@ -81,3 +81,10 @@ background-color:#4dd2ff;
 button-create-account:hover {
   background-color: #4dffff;
 }
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:#111827}
+.navbar .brand{color:#fff;font-weight:700;text-decoration:none;font-size:1.2rem}
+.navbar .brand span{color:#38bdf8}
+.navbar nav{display:flex;gap:14px;flex-wrap:wrap}
+.navbar nav a{color:#e5e7eb;text-decoration:none}
+.navbar nav a:hover,.navbar nav a.active{color:#38bdf8}
+.container{max-width:1000px;margin:0 auto;padding:24px}
