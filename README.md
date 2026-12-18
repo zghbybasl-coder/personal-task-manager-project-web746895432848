@@ -109,3 +109,36 @@ The Profile part lets a logged-in user view their account data (username and ema
 
 ### Testing
 This part was tested end to end on a local PHP server with PostgreSQL: register, login, view profile, update username/email, invalid email rejection, wrong old password rejection, password change, login with the new password, and access without a session. All tests passed.
+
+## Project Overview
+
+Personal Task Manager is a web application that helps a user organize daily work. After creating an account and logging in, the user can add tasks with a title, description, due date, priority and status, organize tasks into categories, see dashboard statistics, and update their profile name, email and password.
+
+## Team Members
+
+- Member 1 — Authentication: Basil
+- Member 2 — Task Management: Mohamed Abbas
+- Member 3 — Categories: Menna
+- Member 4 — Dashboard and Reports: Ibrahim
+- Member 5 — User Profile: Adham
+- Member 6 — Database and Integration: Youssef
+
+## Member 1 — Authentication (Basil)
+
+Registration hashes the password before saving it, login verifies it and stores the user id in the session, logout clears and destroys the session, and the middleware blocks protected pages for guests. Files: `frontend/index.html`, `frontend/register.html`, `backend/auth/register.php`, `backend/auth/login.php`, `backend/auth/logout.php`, `backend/auth/check_session.php`, `backend/middleware/auth.php`.
+
+## Member 2 — Task Management (Mohamed Abbas)
+
+Full task CRUD: create, read, update and delete. Each task belongs to the logged-in user and has a title, description, due date, priority (Low, Medium, High) and status (Pending, In Progress, Completed), and can be linked to a category. Files: `frontend/tasks.html`, `frontend/add-task.html`, `frontend/css/tasks.css`, `frontend/js/tasks.js`, `backend/tasks/create.php`, `backend/tasks/read.php`, `backend/tasks/update.php`, `backend/tasks/delete.php`.
+
+## Member 3 — Categories (Menna)
+
+Full category CRUD for the logged-in user, with duplicate-name checks and a task count for every category. Files: `frontend/categories.html`, `frontend/css/categories.css`, `frontend/js/categories.js`, `backend/categories/create.php`, `backend/categories/read.php`, `backend/categories/update.php`, `backend/categories/delete.php`.
+
+## Member 4 — Dashboard and Reports (Ibrahim)
+
+Shows real statistics for the logged-in user: total, completed, in-progress and pending tasks, plus upcoming and overdue tasks. Files: `frontend/dashboard.html`, `frontend/css/dashboard.css`, `frontend/js/dashboard.js`, `backend/reports/dashboard_stats.php`.
+
+## Member 6 — Database and Integration (Youssef)
+
+PostgreSQL database `task_manager` with four related tables: `users`, `categories`, `tasks` and `reminders`. The connection uses PDO with prepared statements. Files: `backend/config/database.php`, `database/task_manager.sql`.
