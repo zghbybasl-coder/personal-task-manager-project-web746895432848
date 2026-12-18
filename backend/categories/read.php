@@ -19,10 +19,10 @@ function require_method(string $method): void
 }
 
 require_method('GET');
-$userId = require_auth();
+$userId = (int) $_SESSION['user_id'];
 
 try {
-    $pdo = getConnection();
+    // connection ready from database.php
 
     $sql = 'SELECT c.id, c.name, c.created_at, COUNT(t.id) AS task_count
             FROM categories c

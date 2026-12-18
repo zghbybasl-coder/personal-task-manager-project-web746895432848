@@ -32,7 +32,7 @@ function get_input(): array
 
 
 require_method('POST');
-$userId = require_auth();
+$userId = (int) $_SESSION['user_id'];
 
 $input = get_input();
 $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT);
@@ -41,7 +41,7 @@ if ($id === false || $id < 1) {
 }
 
 try {
-    $pdo = getConnection();
+    // connection ready from database.php
 
     $stmt = $pdo->prepare('DELETE FROM categories WHERE id = :id AND user_id = :u');
     $stmt->execute([':id' => $id, ':u' => $userId]);

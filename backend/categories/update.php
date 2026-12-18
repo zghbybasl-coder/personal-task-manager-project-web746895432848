@@ -48,7 +48,7 @@ function validate_category_name($name): array
 }
 
 require_method('POST');
-$userId = require_auth();
+$userId = (int) $_SESSION['user_id'];
 
 $input = get_input();
 
@@ -63,7 +63,7 @@ if ($error !== null) {
 }
 
 try {
-    $pdo = getConnection();
+    // connection ready from database.php
 
     $own = $pdo->prepare('SELECT id FROM categories WHERE id = :id AND user_id = :u');
     $own->execute([':id' => $id, ':u' => $userId]);

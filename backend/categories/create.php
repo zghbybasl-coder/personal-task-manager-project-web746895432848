@@ -48,7 +48,7 @@ function validate_category_name($name): array
 }
 
 require_method('POST');
-$userId = require_auth();
+$userId = (int) $_SESSION['user_id'];
 
 $input = get_input();
 [$name, $error] = validate_category_name($input['name'] ?? '');
@@ -57,7 +57,7 @@ if ($error !== null) {
 }
 
 try {
-    $pdo = getConnection();
+    // connection ready from database.php
 
     $check = $pdo->prepare('SELECT id FROM categories WHERE user_id = :u AND name = :n LIMIT 1');
     $check->execute([':u' => $userId, ':n' => $name]);
