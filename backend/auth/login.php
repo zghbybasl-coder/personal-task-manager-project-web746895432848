@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST['password'];
 
     if (empty($username) || empty($password)) {
-        die("من فضلك اكتب اسم المستخدم وكلمة المرور!");
+        die("Please enter your username and password!");
     }
 
     try {
@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt = $pdo->prepare($sql);
         $stmt->execute([':username' => $username]);
         
-        // جلب بيانات المستخدم لو موجود
+        // Fetch the user data if it exists
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
        
@@ -35,11 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: ../../frontend/tasks.html"); 
             exit();
         } else {
-            die("اسم المستخدم أو كلمة المرور غير صحيحة!");
+            die("Username or password is incorrect!");
         }
 
     } catch (PDOException $e) {
-        die("حدث خطأ: " . $e->getMessage());
+        die("An error occurred: " . $e->getMessage());
     }
 }
 ?>

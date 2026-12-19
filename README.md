@@ -1,8 +1,8 @@
 # Personal Task Manager
 
-## Project Overview
+A web application that helps a user organize daily work. After creating an account and logging in, the user can add tasks with a title, description, due date, priority and status, organize tasks into categories, set reminders for tasks, see dashboard statistics, and update their profile name, email and password.
 
-Personal Task Manager is a web application that helps a user organize daily work. After creating an account and logging in, the user can add tasks with a title, description, due date, priority and status, organize tasks into categories, see dashboard statistics, set reminders for tasks, and update their profile name, email and password.
+Built for Field Training 1, Fall 2026/2027, New Mansoura University.
 
 ## Team Members
 
@@ -13,129 +13,101 @@ Personal Task Manager is a web application that helps a user organize daily work
 - Member 5 — User Profile: Adham
 - Member 6 — Database and Integration: Youssef
 
+## Technologies
+
+- Front-End: HTML5, CSS3, vanilla JavaScript (no framework)
+- Back-End: PHP with PDO prepared statements
+- Database: PostgreSQL, four related tables
+- Passwords are hashed with `password_hash` and verified with `password_verify`
+
+## Project Structure
+
+```text
+frontend/   pages, css/ and js/
+backend/    config/, auth/, tasks/, categories/, reminders/, profile/, reports/, middleware/
+database/   task_manager.sql (creates all four tables)
+README.md
+```
+
 ## How to Run the Project
 
 ### 1. Required programs
 
 - **XAMPP** — runs the local Apache server and PHP.
-- **PostgreSQL** — the database.
+- **PostgreSQL** — the database engine this project uses.
 
-> **Important:** while installing PostgreSQL you will set a password for the main user (`postgres`). Remember it, you will need it below.
+### 2. Get the project
 
-### 2. Put the project files in place
+Clone the repository into the XAMPP `htdocs` folder, or unzip the submitted archive there.
 
-Put the project folder inside the `htdocs` folder of your XAMPP installation. The final path should look like this:
+### 3. Enable the PostgreSQL extensions in PHP
 
-```
-C:\xampp\htdocs\personal-task-manager-project-web746895432848
-```
+Open `php.ini` from the XAMPP control panel (Apache → Config → PHP (php.ini)) and remove the semicolon at the start of these two lines:
 
-### 3. Enable PostgreSQL in XAMPP
-
-XAMPP blocks the PostgreSQL connection by default. To enable it:
-
-1. Open the **XAMPP Control Panel**.
-2. Next to **Apache**, click **Config**, then choose **`PHP (php.ini)`**.
-3. Press **`Ctrl + F`** and search for `pgsql`.
-4. Remove the semicolon (`;`) from these two lines only:
-
-```
+```ini
 extension=pdo_pgsql
 extension=pgsql
 ```
 
-5. Save the file and restart **Apache** from the XAMPP Control Panel.
+Then restart Apache.
 
-### 4. Create the database and the tables
+### 4. Create the database
 
-1. Open **SQL Shell (psql)** from the Windows Start menu.
-2. Press **Enter** for the default `Server`, `Database`, `Port` and `Username` values until you reach:
+Create a database named `task_manager`, then create all four tables (`users`, `categories`, `tasks`, `reminders`) by running the schema file that ships with the project, `database/task_manager.sql`. In PowerShell, from the project folder:
 
-```
-Password for user postgres:
-```
-
-3. Type the password you set while installing PostgreSQL and press **Enter**. The characters do not appear on screen while you type.
-4. Create the database:
-
-```sql
-CREATE DATABASE task_manager;
-```
-
-5. Connect to it:
-
-```
-\c task_manager
-```
-
-6. Create all four tables (`users`, `categories`, `tasks`, `reminders`) by running the schema file that ships with the project, `database/task_manager.sql`. In PowerShell, from the project folder:
-
-```
+```powershell
+psql -U postgres -h localhost -c "CREATE DATABASE task_manager;"
 psql -U postgres -h localhost -d task_manager -f database\task_manager.sql
 ```
 
-7. Check that the tables were created:
+Check the tables:
 
-```
-\dt
+```powershell
+psql -U postgres -h localhost -d task_manager -c "\dt"
 ```
 
 You should see `users`, `categories`, `tasks` and `reminders`.
 
 ### 5. Set your database password
 
-Open `backend/config/database.php` and write your own PostgreSQL password in the password line, on your machine only. Do not push this change.
+Open `backend/config/database.php` and set the password to the PostgreSQL password you chose when installing PostgreSQL. This is a local setting for your machine only.
 
 ### 6. Open the project
 
-Start **Apache** from the XAMPP Control Panel, then open:
+Start Apache from the XAMPP control panel, then open the login page in your browser:
 
-```
+```text
 http://localhost/personal-task-manager-project-web746895432848/frontend/index.html
 ```
 
-## Member 1 — Authentication (Basil)
+Create an account, log in, and use the navigation bar to move between Dashboard, Tasks, Add Task, Categories, Reminders and Profile.
 
-Registration hashes the password before saving it, login verifies it and stores the user id in the session, logout clears and destroys the session, and the middleware blocks protected pages for guests. Files: `frontend/index.html`, `frontend/register.html`, `backend/auth/register.php`, `backend/auth/login.php`, `backend/auth/logout.php`, `backend/auth/check_session.php`, `backend/middleware/auth.php`.
+## How Each Part Works
 
-## Member 2 — Task Management (Mohamed Abbas)
+### Member 1 — Authentication (Basil)
 
-Full task CRUD: create, read, update and delete. Each task belongs to the logged-in user and has a title, description, due date, priority (Low, Medium, High) and status (Pending, In Progress, Completed), and can be linked to a category. Files: `frontend/tasks.html`, `frontend/add-task.html`, `frontend/css/tasks.css`, `frontend/js/tasks.js`, `backend/tasks/create.php`, `backend/tasks/read.php`, `backend/tasks/update.php`, `backend/tasks/delete.php`.
+Registration hashes the password before saving it, login verifies it and stores the user id in the session, logout clears and destroys the session, and the middleware blocks protected pages for guests. Protected pages also ask `check_session.php` and send guests back to the login page. Files: `frontend/index.html`, `frontend/register.html`, `backend/auth/register.php`, `backend/auth/login.php`, `backend/auth/logout.php`, `backend/auth/check_session.php`, `backend/middleware/auth.php`.
 
-## Member 3 — Categories (Menna)
+### Member 2 — Task Management (Mohamed Abbas)
 
-Full category CRUD for the logged-in user, with duplicate-name checks and a task count for every category. Files: `frontend/categories.html`, `frontend/css/categories.css`, `frontend/js/categories.js`, `backend/categories/create.php`, `backend/categories/read.php`, `backend/categories/update.php`, `backend/categories/delete.php`.
+Full task CRUD: create, read, update and delete. Each task has a title, description, due date, priority (`Low`, `Medium`, `High`), status (`Pending`, `In Progress`, `Completed`) and an optional category. Files: `frontend/tasks.html`, `frontend/add-task.html`, `frontend/js/tasks.js`, `backend/tasks/create.php`, `backend/tasks/read.php`, `backend/tasks/update.php`, `backend/tasks/delete.php`.
 
-## Member 4 — Dashboard and Reports (Ibrahim)
+### Member 3 — Categories (Menna)
 
-Shows real statistics for the logged-in user: total, completed, in-progress and pending tasks, plus upcoming and overdue tasks. Files: `frontend/dashboard.html`, `frontend/css/dashboard.css`, `frontend/js/dashboard.js`, `backend/reports/dashboard_stats.php`.
+Full category CRUD with search by name, duplicate-name prevention, and a task count per category. Files: `frontend/categories.html`, `frontend/js/categories.js`, `backend/categories/create.php`, `backend/categories/read.php`, `backend/categories/update.php`, `backend/categories/delete.php`.
 
-## Member 5 — User Profile (Adham)
+### Member 4 — Dashboard and Reports (Ibrahim)
 
-### What this part does
+Counts the logged-in user's tasks by status and shows upcoming and overdue tasks, all from real task data. Files: `frontend/dashboard.html`, `frontend/js/dashboard.js`, `backend/reports/dashboard_stats.php`.
 
-The Profile part lets a logged-in user view their account data (username and email), update their username and email, and change their password after confirming the current one.
+### Member 5 — User Profile (Adham)
 
-### Files
+Shows the current name and email, updates them with validation and a duplicate-email check, and changes the password after verifying the old one. The user id always comes from the session, never from a form field. Files: `frontend/profile.html`, `frontend/js/profile.js`, `backend/profile/update.php`, `backend/profile/change_password.php`.
 
-- `frontend/profile.html` — the profile page with the account form and the change-password form.
-- `frontend/css/profile.css` — styling for the profile page.
-- `frontend/js/profile.js` — loads the current user data into the page and sends the update and change-password requests.
-- `backend/profile/update.php` — returns the current user's data on GET and updates username/email on POST.
-- `backend/profile/change_password.php` — verifies the old password and stores the new one hashed.
+### Member 6 — Database and Integration (Youssef)
 
-### How it works
+PostgreSQL database `task_manager` with four related tables: `users`, `categories`, `tasks` and `reminders`. A user owns categories, tasks and reminders; a task can belong to a category and can have reminders. Deleting a user removes their data, deleting a category leaves its tasks uncategorized, and deleting a task removes its reminders. The connection uses PDO with prepared statements. Files: `backend/config/database.php`, `database/task_manager.sql`.
 
-1. When the profile page opens, `profile.js` requests the current data from `backend/profile/update.php`, and the username and email fields are filled automatically.
-2. The user ID always comes from the PHP session created at login, never from a form field, so a user can only view and edit their own account.
-3. On update, the backend validates the username and email format, checks that the email is not already used by another account, and saves the change with a prepared statement.
-4. On password change, the backend checks the old password with `password_verify`, requires the new password to be at least 8 characters, and stores it with `password_hash`.
-5. Invalid input returns a clear error message: 401 when not logged in, 403 for a wrong old password, and 422 for invalid data.
+### Reminders
 
-### Testing
-
-This part was tested end to end on a local PHP server with PostgreSQL: register, login, view profile, update username/email, invalid email rejection, wrong old password rejection, password change, login with the new password, and access without a session. All tests passed.
-
-## Member 6 — Database and Integration (Youssef)
-
-PostgreSQL database `task_manager` with four related tables: `users`, `categories`, `tasks` and `reminders`. The connection uses PDO with prepared statements. Files: `backend/config/database.php`, `database/task_manager.sql`.
+The Reminders page lets the user pick one of their tasks and a date and time, save the reminder, list their reminders, and delete one. Files: `frontend/reminders.html`, `backend/reminders/create.php`, `backend/reminders/read.php`, `backend/reminders/delete.php`.

@@ -1,25 +1,25 @@
 <?php
-// 1. استدعاء ملف الاتصال بقاعدة البيانات
+// 1. Include the database connection file
 require __DIR__ . '/../config/database.php';
 
-// 2. التأكد إن الصفحة اتفتحت عن طريق زرار الفورم (POST)
+// 2. Make sure the page was submitted through the form (POST)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // استقبال البيانات من الفورم وتنضيف المسافات الزيادة
+    // Receive the form data and trim extra spaces
     $username         = trim($_POST['username']);
     $email            = trim($_POST['email']);
     $password         = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
-    //بيتاكد بس من وجود بينات وفي نفس الوقت عمل الهاش لتشفير الباسورد
+    //Check the data exists and hash the password
     if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
-        die("من فضلك املأ جميع الخانات!");
+        die("Please fill in all fields!");
     }
 
     if ($password !== $confirm_password) {
-        die("كلمة المرور وتأكيد كلمة المرور غير متطابقين!");
+        die("Password and password confirmation do not match!");
     }
 
-    // تشفير الباسورد
+    // Hash the password
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
    
@@ -40,9 +40,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } catch (PDOException $e) {
      
         if ($e->getCode() == '23505') {
-            die("هذا البريد الإلكتروني مسجل بالفعل!");
+            die("This email is already registered!");
         } else {
-            die("حدث خطأ: " . $e->getMessage());
+            die("An error occurred: " . $e->getMessage());
         }
     }
 }
