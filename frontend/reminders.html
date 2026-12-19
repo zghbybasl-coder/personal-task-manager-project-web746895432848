@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reminders | Task Manager</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tasks.css">
+</head>
+<body>
+<script>fetch('../backend/auth/check_session.php').then(r=>r.json()).then(d=>{if(!d.logged_in)location.href='index.html';});</script>
+<header class="navbar"><a class="brand" href="dashboard.html">Task<span>Manager</span></a><nav><a href="dashboard.html">Dashboard</a><a href="tasks.html">Tasks</a><a href="categories.html">Categories</a><a href="reminders.html" class="active">Reminders</a><a href="profile.html">Profile</a><a href="../backend/auth/logout.php">Logout</a></nav></header>
+<main class="container">
+<h1>Reminders</h1>
+<select id="task"></select>
+<input type="datetime-local" id="when">
+<button id="add">Add reminder</button>
+<ul id="list"></ul>
+</main>
+<script>
+async function loadTasks(){const r=await fetch('../backend/tasks/read.php');const d=await r.json();const s=document.getElementById('task');(d.data||d.tasks||[]).forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.title;s.appendChild(o);});}
+async function load(){const r=await fetch('../backend/reminders/read.php');const d=await r.json();const ul=document.getElementById('list');ul.innerHTML='';(d.data||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x.title+' — '+x.remind_at+' ';const b=document.createElement('button');b.textContent='Delete';b.onclick=async()=>{await fetch('../backend/reminders/delete.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id})});load();};li.appendChild(b);ul.appendChild(li);});}
+document.getElementById('add').onclick=async()=>{await fetch('../backend/reminders/create.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task_id:document.getElementById('task').value,remind_at:document.getElementById('when').value})});load();};
+loadTasks();load();
+</script>
+</body>
+</html>

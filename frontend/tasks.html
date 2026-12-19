@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="navbar"><a class="brand" href="dashboard.html">Task<span>Manager</span></a><nav><a href="dashboard.html">Dashboard</a><a href="tasks.html" class="active">Tasks</a><a href="add-task.html">Add Task</a><a href="categories.html">Categories</a><a href="profile.html">Profile</a><a href="../backend/auth/logout.php">Logout</a></nav></header>
+<script>fetch('../backend/auth/check_session.php').then(r=>r.json()).then(d=>{if(!d.logged_in)location.href='index.html';});</script>
+
+<header class="navbar"><a class="brand" href="dashboard.html">Task<span>Manager</span></a><nav><a href="dashboard.html">Dashboard</a><a href="tasks.html" class="active">Tasks</a><a href="add-task.html">Add Task</a><a href="categories.html">Categories</a><a href="reminders.html">Reminders</a><a href="profile.html">Profile</a><a href="../backend/auth/logout.php">Logout</a></nav></header>
 
   <main class="wrap">
     <header class="top">
